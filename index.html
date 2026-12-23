@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="da">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Anton vs Samurai</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <style>
+    /* ========================================
+       GLOBAL
+    ======================================== */
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #070810;
+      color: white;
+      font-family: 'Press Start 2P', monospace;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+    }
+
+    /* ========================================
+       GAME CONTAINER
+    ======================================== */
+
+    #arena {
+      position: relative;
+      overflow: hidden;
+      background: black;
+      user-select: none;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ========================================
+       GAME OVERLAY
+    ======================================== */
+
+    #overlay {
+      position: absolute;
+      inset: 0;
+      transform-origin: top left;
+      pointer-events: none;
+    }
+
+    /* ========================================
+       HEALTH BARS OG TIMER
+    ======================================== */
+
+    #hud {
+      display: flex;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .health {
+      flex: 1;
+      height: 38px;
+      background: red;
+      border: 4px solid white;
+    }
+
+    .left {
+      border-right: 0;
+    }
+
+    .right {
+      border-left: 0;
+    }
+
+    #playerHealth,
+    #enemyHealth {
+      width: 100%;
+      height: 100%;
+      background: #818cf8;
+    }
+
+    #playerHealth {
+      margin-left: auto;
+    }
+
+    /* ========================================
+       TIMER
+    ======================================== */
+
+    #timer {
+      display: grid;
+      place-items: center;
+      width: 100px;
+      height: 50px;
+      flex-shrink: 0;
+      background: black;
+      border: 4px solid white;
+      color: white;
+    }
+
+    /* ========================================
+       WINNER TEXT
+    ======================================== */
+
+    #displayText {
+      display: none;
+      position: absolute;
+      inset: 0;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-shadow: 2px 2px 0 black;
+    }
+
+    /* ========================================
+       FULLSCREEN BUTTON
+    ======================================== */
+
+    #fullscreen {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      background: #090b18bd;
+      color: white;
+      border: 1px solid #ffffff66;
+      border-radius: 6px;
+      padding: 9px 12px;
+      font: 600 13px system-ui, sans-serif;
+      cursor: pointer;
+      opacity: 0.7;
+      transition: opacity 0.2s ease;
+    }
+
+    #fullscreen:hover,
+    #fullscreen:focus-visible {
+      opacity: 1;
+    }
+
+    /* ========================================
+       BESKED VED FULLSCREEN FEJL
+    ======================================== */
+
+    #notice {
+      position: absolute;
+      bottom: 54px;
+      right: 12px;
+      padding: 8px;
+      background: #111;
+      font: 14px system-ui, sans-serif;
+    }
+
+    #notice:empty {
+      display: none;
+    }
+  </style>
+<link rel="stylesheet" href="mobile.css">
+</head>
+
+<body>
+
+  <!-- ========================================
+       GAME CONTAINER
+  ======================================== -->
+
+  <main id="arena">
+
+    <!-- GAME CANVAS -->
+
+    <canvas></canvas>
+
+    <!-- GAME OVERLAY -->
+
+    <div id="overlay">
+
+      <div id="hud">
+
+        <!-- SAMURAI HEALTH -->
+
+        <div class="health left">
+          <div id="playerHealth"></div>
+        </div>
+
+        <!-- TIMER -->
+
+        <div id="timer">
+          60
+        </div>
+
+        <!-- Anton HEALTH -->
+
+        <div class="health right">
+          <div id="enemyHealth"></div>
+        </div>
+
+      </div>
+
+      <!-- WINNER TEXT -->
+
+      <div id="displayText" role="status"></div>
+
+    </div>
+
+    <!-- FULLSCREEN BUTTON -->
+
+    <button id="fullscreen" type="button" aria-keyshortcuts="F">
+      Fuld skærm (F)
+    </button>
+
+    <div id="notice" role="status"></div>
+
+  </main>
+
+  <!-- ========================================
+       GAME FILES
+  ======================================== -->
+
+  <script src="js/utils.js"></script>
+  <script src="js/classes.js"></script>
+  <script src="index.js"></script>
+  <script src="mobile.js"></script>
+
+  <!-- ========================================
+       RESPONSIVE GAME OG FULLSCREEN
+  ======================================== -->
+
+  <script>
+
+    ; (() => {
+
+      const arena = document.getElementById('arena')
+
+      const overlay = document.getElementById('overlay')
+
+      const button = document.getElementById('fullscreen')
+
+      const notice = document.getElementById('notice')
+
+      const root = document.documentElement
+
+      // Hent spillets originale dimensioner
+
+      const { width, height } = canvas
+
+      // Canvas skal fylde hele spilområdet
+
+      screenCanvas.style.width = '100%'
+      screenCanvas.style.height = '100%'
+
+      // Overlay beholder spillets koordinater
+
+      overlay.style.width = width + 'px'
+      overlay.style.height = height + 'px'
+
+      // ========================================
+      // RESPONSIVE SCALING
+      // ========================================
+
+      function resizeGame() {
+
+        // Beregn hvor meget spillet kan forstørres
+
+        const scale = Math.min(
+          root.clientWidth / width,
+          root.clientHeight / height
+        )
+
+        if (scale <= 0) return
+
+        // Tilpas spillets container
+
+        arena.style.width = width * scale + 'px'
+
+        arena.style.height = height * scale + 'px'
+
+        // Skaler health bars, timer og tekst
+
+        overlay.style.transform =
+          'scale(' + scale + ')'
+
+        // ========================================
+        // HD OG RETINA
+        // ========================================
+
+        const pixels = Math.min(
+          scale * Math.min(window.devicePixelRatio || 1, matchMedia("(any-pointer: coarse)").matches ? 1.5 : 4),
+          (matchMedia("(any-pointer: coarse)").matches ? 1280 : 3840) / width
+        )
+
+        const w = Math.max(
+          1,
+          Math.round(width * pixels)
+        )
+
+        const h = Math.max(
+          1,
+          Math.round(height * pixels)
+        )
+
+        // Undgå unødvendige opdateringer
+
+        if (
+          screenCanvas.width === w &&
+          screenCanvas.height === h
+        ) {
+          return
+        }
+
+        // Opdater den fysiske opløsning
+
+        screenCanvas.width = w
+        screenCanvas.height = h
+
+        // Behold spillets originale koordinater
+
+        c.setTransform(
+          w / width,
+          0,
+          0,
+          h / height,
+          0,
+          0
+        )
+
+        // Behold høj billedkvalitet
+
+        c.imageSmoothingEnabled = true
+        c.imageSmoothingQuality = matchMedia('(any-pointer: coarse)').matches ? 'low' : 'high'
+      }
+
+      // ========================================
+      // OPDATER FULLSCREEN STATUS
+      // ========================================
+
+      function updateScreen() {
+
+        button.textContent = document.fullscreenElement
+          ? 'Afslut (F)'
+          : 'Fuld skærm (F)'
+
+        notice.textContent = ''
+
+        resizeGame()
+      }
+
+      // ========================================
+      // FULLSCREEN FUNKTION
+      // ========================================
+
+      async function toggleFullscreen() {
+
+        try {
+
+          if (document.fullscreenElement) {
+
+            await document.exitFullscreen()
+
+          } else {
+
+            await root.requestFullscreen()
+
+          }
+
+        } catch {
+
+          notice.textContent =
+            'Brug browserens menu for at gå i fuld skærm.'
+
+        }
+      }
+
+      // ========================================
+      // FULLSCREEN KNAP
+      // ========================================
+
+      button.addEventListener(
+        'click',
+        toggleFullscreen
+      )
+
+      // ========================================
+      // FULLSCREEN MED F
+      // ========================================
+
+      window.addEventListener('keydown', (event) => {
+
+        if (
+          event.repeat ||
+          event.ctrlKey ||
+          event.metaKey ||
+          event.altKey ||
+          event.shiftKey
+        ) {
+          return
+        }
+
+        if (event.key.toLowerCase() === 'f') {
+
+          event.preventDefault()
+
+          toggleFullscreen()
+        }
+      })
+
+      // ========================================
+      // VINDUET ÆNDRER STØRRELSE
+      // ========================================
+
+      window.addEventListener(
+        'resize',
+        resizeGame
+      )
+
+      // ========================================
+      // FULLSCREEN ÆNDRER SIG
+      // ========================================
+
+      document.addEventListener(
+        'fullscreenchange',
+        updateScreen
+      )
+
+      // ========================================
+      // START RESPONSIVE LAYOUT
+      // ========================================
+
+      updateScreen()
+
+    })()
+
+  </script>
+
+</body>
+
+</html>
