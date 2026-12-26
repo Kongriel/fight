@@ -1,0 +1,264 @@
+#fightMenu {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+
+  display: grid;
+  place-content: center;
+  text-align: center;
+
+  font: bold 16px Arial, sans-serif;
+  color: white;
+
+  background:
+    linear-gradient(
+      #08091add,
+      #171531ba,
+      #060814f5
+    ),
+    #090b1e var(--map) center/cover;
+}
+
+#fightMenu [hidden],
+#fightMenu[hidden] {
+  display: none !important;
+}
+
+#fightMenu button,
+#fightMenu select {
+  cursor: pointer;
+  font: inherit;
+  border: 0;
+  color: inherit;
+}
+
+#fightMenu :focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+
+#fightMenu h1 {
+  font: italic 1000 55px/1 Arial, sans-serif;
+  letter-spacing: -2px;
+  margin: 0 0 26px;
+  text-shadow: 4px 5px #09091f;
+}
+
+#fightMenu em {
+  color: #ffd54b;
+}
+
+#fightMenu .duel {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  position: relative;
+}
+
+#fightMenu .pick i:empty {
+  display: none;
+}
+
+#fightMenu .pick {
+  position: relative;
+  overflow: hidden;
+
+  width: 222px;
+  height: 228px;
+
+  border: 3px solid #ffffff40;
+
+  background:
+    repeating-linear-gradient(
+      120deg,
+      #ffffff06 0 3px,
+      transparent 3px 12px
+    ),
+    radial-gradient(
+      ellipse at 50% 70%,
+      var(--glow),
+      #11132c
+    );
+
+  transform: skew(-5deg);
+  transition: .15s;
+}
+
+#fightMenu .pick:hover {
+  filter: brightness(1.2);
+}
+
+#fightMenu .pick[aria-pressed=true] {
+  border-color: #ffd54b;
+  box-shadow: 0 0 26px #ffbd322f;
+}
+
+#fightMenu .pick b {
+  position: absolute;
+
+  bottom: 0;
+  left: 0;
+  right: 0;
+
+  padding: 38px 0 11px;
+
+  background: linear-gradient(
+    transparent,
+    #090b1ef5
+  );
+
+  font: italic 900 25px Arial;
+}
+
+#fightMenu .pick i {
+  position: absolute;
+
+  left: 10px;
+  top: 10px;
+
+  padding: 5px 12px;
+
+  font-weight: 900;
+  background: #101222;
+}
+
+#fightMenu [aria-pressed=true] i {
+  background: #ffd54b;
+  color: #161325;
+}
+
+#fightMenu .portrait {
+  position: absolute;
+
+  left: 50%;
+  top: 44%;
+
+  width: var(--cw,548px);
+  height: var(--ch,548px);
+
+  transform:
+    skew(5deg)
+    translate(-50%, -50%);
+
+  background-size: auto 100%;
+  background-repeat: no-repeat;
+
+  animation:
+    stance .85s steps(var(--n)) infinite;
+}
+
+@keyframes stance {
+  to {
+    background-position:
+      calc(-1 * var(--cw,548px) * var(--n)) 0;
+  }
+}
+
+#fightMenu .pick.kruger {
+  --cw: 344px;
+  --ch: 258px;
+}
+
+#fightMenu .pick.bathan {
+  --cw: 258px;
+  --ch: 258px;
+}
+
+#fightMenu .pick.bathan .portrait {
+  top: 44%;
+  animation-duration: 1.067s;
+}
+
+#fightMenu .pick.kruger .portrait {
+  top: 48%;
+  animation-duration: 1.333s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #fightMenu .portrait { animation: none; }
+}
+
+#fightMenu p {
+  color: #edeafa;
+  margin: 19px 0 23px;
+}
+
+#fightMenu .actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+#fightMenu label,
+#fightMenu .back {
+  display: flex;
+  align-items: center;
+
+  padding: 0 14px;
+  gap: 10px;
+
+  background: #15172c;
+  border: 1px solid #ffffff55;
+}
+
+#fightMenu .stage:before {
+  content: "";
+
+  width: 56px;
+  height: 44px;
+
+  background:
+    #090b1e var(--map) center/cover;
+}
+
+#fightMenu select {
+  background: #15172c;
+  padding: 10px 0;
+}
+
+#fightMenu .go {
+  background: #ffd54b;
+  color: #181423;
+
+  font: italic 1000 22px Arial;
+
+  min-width: 218px;
+  padding: 19px 22px;
+
+  box-shadow: 0 4px #b96c16;
+}
+
+#fightMenu .go:hover {
+  background: #ffe98e;
+}
+
+#fightMenu.end {
+  background: #09091dbd;
+}
+
+/* Overlayet skaleres med spillets eksisterende 1024 × 576 lærred. */
+#fightMenu.chooseArena .stepLabel{margin:0 0 6px;font-size:15px}
+#fightMenu.chooseArena #setup h1{font-size:34px;margin-bottom:12px}
+#fightMenu .modeChoice{display:flex;justify-content:center;gap:6px;margin-bottom:14px}
+#fightMenu .modeChoice button{background:#13152b;color:#f6f7ff;border:2px solid #ffffff47;border-radius:6px;min-width:196px;padding:10px 24px;font:italic 900 18px Arial;letter-spacing:1px}
+#fightMenu .modeChoice [aria-pressed=true]{color:#1b1524;background:#ffd54b;border-color:#ffe895}
+#fightMenu.chooseArena .arenaChoices{gap:10px}
+#fightMenu.chooseArena .arenaChoices.ko{grid-template-columns:repeat(2,264px)}
+#fightMenu.chooseArena .arenaChoice{height:124px}
+#fightMenu.chooseArena .arenaChoice img{display:block}
+#fightMenu.chooseArena .arenaChoice span{padding:5px;font:italic 900 17px Arial}
+#fightMenu .modeHint{margin-top:13px;font:600 16px/1.2 Arial;color:#fff4d0;text-shadow:0 1px 3px #000}
+#fightMenu.chooseArena .actions{margin-top:14px}
+#fightMenu.chooseArena .go{padding:14px 22px}
+#fightMenu.chooseArena .arenaChoices.ko .arenaChoice{height:148px}
+
+/* Fightball · samme logiske størrelse på mobil og desktop */
+#fightMenu.chooseArena .arenaChoices.football{grid-template-columns:repeat(3,288px)}
+#fightMenu.chooseArena .football .arenaChoice{height:170px}
+#fightMenu.chooseArena .football .arenaChoice span{font-size:19px;padding:7px}
+#fightMenu .ballOptions{display:flex;justify-content:center;gap:12px;margin:17px auto 0}
+#fightMenu .ballOptions button{border:2px solid #ffffff47;background:#10152df2;display:flex;align-items:center;gap:12px;width:202px;padding:7px 12px;border-radius:32px;font:bold italic 19px Arial}
+#fightMenu .ballOptions button[aria-pressed=true]{border-color:#ffdc60;background:#393023;color:#ffe683}
+#fightMenu .ballOptions button:hover{border-color:white}
+#leaveMatch{position:absolute;pointer-events:auto;top:14px;left:15px;cursor:pointer;background:#0a102ad9;color:white;font:700 17px Arial;border:1px solid #ffffff77;border-radius:7px;padding:9px 16px}
+#leaveMatch:hover{color:#ffda53}

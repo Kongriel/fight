@@ -1,0 +1,52 @@
+#fightMenu .survive,#fightMenu .survivalMode {
+  color:#fff6c2; background:linear-gradient(112deg,#085f61,#134545);
+  border:2px solid #68f5cc; font:italic 1000 22px Arial; min-width:218px;
+  padding:15px 21px; box-shadow:0 4px #062122;
+}
+#fightMenu .modeChoice .survivalMode{font-size:18px;padding:8px 18px;min-width:172px}
+#fightMenu .survive:hover,#fightMenu .survivalMode:hover{background:#087572}
+#survivalUI{font:700 19px/1.35 Arial,sans-serif;position:absolute;inset:0;pointer-events:none;color:white}
+#survivalUI[hidden],#survivalUI [hidden]{display:none!important}
+#survivalUI button{pointer-events:auto;font:inherit;cursor:pointer;color:inherit;background:#10152eef;border:2px solid #ffffff52;border-radius:8px;padding:12px 19px;touch-action:manipulation}
+#survivalUI button:hover,#survivalUI button:focus-visible,#survivalUI [aria-pressed=true]{border-color:#ffdf72;color:#ffdf72;outline:none}
+#survivalUI .pauseRun{position:absolute;top:17px;right:17px;padding:10px 16px}
+#survivalUI .dialog{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:auto;background:linear-gradient(157deg,#050c27d9,#12203bc9 53%,#061023f7);padding:38px}
+#survivalUI .caption{color:#ffdc63;font:900 18px Arial;letter-spacing:4px;text-transform:uppercase}
+#survivalUI h2{font:italic 1000 58px/1.02 Arial;letter-spacing:-2px;text-shadow:4px 5px #09091f;margin:13px 0}
+#survivalUI p{margin:4px auto;max-width:860px;color:#f8f6ff}
+#survivalUI .row{display:flex;justify-content:center;gap:12px;margin:12px auto;align-items:stretch}
+#survivalUI .primary{color:#1b1721;font:italic 1000 23px Arial;background:#ffda50;border-color:#ffe07b;box-shadow:0 3px #b96c16;min-width:236px}
+#survivalUI .primary:hover,#survivalUI .primary:focus-visible{background:#fff494;color:#11152a}
+#survivalUI .boon{box-sizing:border-box;width:224px;min-height:195px;text-align:left;background:linear-gradient(160deg,#20375a,#101328);padding:14px;display:flex;flex-direction:column;gap:10px}
+#survivalUI .boon b{font:italic 1000 23px Arial;color:#ffdf72}
+#survivalUI .boon small{color:#90e7e1;font:800 16px Arial;letter-spacing:2px}
+#survivalUI .boon span{line-height:1.28;font-size:19px;color:#f3f6ff}
+#survivalUI .boon.legend{background:linear-gradient(130deg,#612860,#291743);border-color:#ffcd56}
+#survivalUI .boon:hover,#survivalUI .boon:focus-visible{transform:translateY(-5px);box-shadow:0 0 20px #fecbd35c;border-color:white}
+#survivalUI .roster{display:flex;align-items:end;justify-content:center;margin:10px auto;gap:20px}
+#survivalUI .avatar{background-size:300% 200%;background-repeat:no-repeat;display:block;margin:auto;width:120px;height:120px}
+#survivalUI .roster div{min-width:136px;color:#fff4b4;font:bold italic 17px Arial}
+#survivalUI .roster div:nth-last-child(-n+2){border-bottom:3px solid #ffc852;padding-bottom:4px}
+#survivalUI .compact{font-size:17px;color:#fff7cd}
+#arena.survival #overlay{z-index:7}
+#arena.survival #fullscreen{bottom:auto;top:16%;right:1%;z-index:8}
+#arena.survival.panelOpen #fullscreen{display:none}
+#arena.survival #touchControls.football .touchActions{width:34%;height:18%}
+#arena.survival #touchControls.football .stick{width:15%}
+#survivalUI .dialog:has(.maps){padding:12px;background:linear-gradient(155deg,#03071bf2,#0e1327df 55%,#05081bf7)}
+#survivalUI .dialog:has(.maps) h2{font-size:46px;margin:6px 0}
+#survivalUI .dialog:has(.maps) .row{margin:8px auto}
+#survivalUI .maps .stage{box-sizing:border-box;width:296px;height:176px;padding:12px;display:flex;flex-direction:column;justify-content:end;align-items:start;background-size:cover;background-position:center;border-radius:12px;text-align:left;overflow:hidden}
+#survivalUI .maps .stage:nth-child(1){background-position:left}
+#survivalUI .maps .stage:nth-child(2){background-position:63% center}
+#survivalUI .stage b{font:italic 1000 27px/1.1 Arial;letter-spacing:-.7px;text-transform:uppercase;text-shadow:1px 2px 2px #030722}
+#survivalUI .stage small{font:bold 16px/1.6 Arial;color:#edf0ff}
+#survivalUI .stage[aria-pressed=true]{box-shadow:0 0 0 2px #ffcd53,0 5px 16px #04051980}
+#survivalUI .difficulty[aria-pressed=true]{background:#ffde681c}
+#survivalUI .difficulty{font-size:18px;min-width:134px;padding:9px}
+#survivalUI .row .primary{padding:10px 24px}
+#survivalUI .compact{line-height:1.32}
+
+#survivalUI .rewards{gap:10px}
+#survivalUI .rewards .picked{cursor:default;background:linear-gradient(145deg,#144f50,#092630);border-color:#69f0c4;box-shadow:none;transform:none;opacity:1}
+#survivalUI .picked small,#survivalUI .picked b{color:#8cffd2}
